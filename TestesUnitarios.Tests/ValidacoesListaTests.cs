@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using TestesUnitarios.Console.Services;
+
+namespace TestesUnitarios.Tests
+{
+    public class ValidacoesListaTests
+    {
+        private ValidacoesLista _validacoes;
+
+        public ValidacoesListaTests()
+        {
+            _validacoes = new ValidacoesLista();
+        }
+
+        [Fact]
+        public void DeveRemoverNumerosNegativosDeUmaLista()
+        {
+            // Arrange
+            var lista = new List<int> { 5, -1, -8, 9 };
+            var resultadoEsperado = new List<int> { 5, 9 };
+
+            // Act
+            var resultado = _validacoes.RemoverNumerosNegativos(lista);
+
+            // Assert
+            Assert.Equal(resultadoEsperado, resultado);
+        }
+
+        [Fact]
+        public void DeveConterONumero9NaLista()
+        {
+            // Arrange
+            var lista = new List<int> { 5, -1, -8, 9 };
+            int numeroParaProcurar = 9;
+
+            // Act
+            bool resultado = _validacoes.ListaContemDeterminadoNumero(lista, numeroParaProcurar);
+
+            // Assert
+            Assert.True(resultado);
+        }
+
+        [Fact]
+        public void NaoDeveConterONumero10NaLista()
+        {
+            // Arrange
+            var lista = new List<int> { 5, -1, -8, 9 };
+            int numeroParaProcurar = 10;
+
+            // Act
+            bool resultado = _validacoes.ListaContemDeterminadoNumero(lista, numeroParaProcurar);
+
+            // Assert
+            Assert.False(resultado);
+        }
+
+        [Fact]
+        public void DeveMultiplicarOsElementosDaListaPor2()
+        {
+            // Arrange
+            var lista = new List<int> { 5, 7, 8, 9 };
+            var numeroMultiplicador = 2;
+            var resultadoEsperado = new List<int> { 10, 14, 16, 18 };
+
+            // Act
+            var resultado = _validacoes.MultiplicarNumerosLista(lista, numeroMultiplicador);
+
+            // Assert
+            Assert.Equal(resultadoEsperado, resultado);
+        }
+
+        [Fact]
+        public void DeveRetornar9ComoMaiorNumeroDaLista()
+        {
+            // Arrange
+            var lista = new List<int> { 5, -1, -8, 9 };
+            var maiorNumeroEsperado = 9;
+
+            // Act
+            var resultado = _validacoes.RetornarMaiorNumeroLista(lista);
+
+            // Assert
+            Assert.Equal(maiorNumeroEsperado, resultado);
+        }
+
+        [Fact]
+        public void DeveRetornarOitoNegativoComoMenorNumeroDaLista()
+        {
+            // Arrange
+            var lista = new List<int> { 5, -1, -8, 9 };
+            var menorNumeroEsperado = -8;
+
+            // Act
+            var resultado = _validacoes.RetornarMenorNumeroLista(lista);
+
+            // Assert
+            Assert.Equal(menorNumeroEsperado, resultado);
+        }
+    }
+}
